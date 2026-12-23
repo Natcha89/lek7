@@ -187,7 +187,7 @@ footer{border-top:3px solid var(--gold);background:var(--red);color:#f3d9cc;font
 </form>
 <details class="adv"><summary>ตั้งค่าขั้นสูง</summary><div class="opts">
 <label>เปลี่ยนวัน <select id="dc"><option value="sunrise">เวลาดวงอาทิตย์ขึ้นจริง (กรุงเทพฯ)</option><option value="six">06:00 น. ตายตัว</option></select></label>
-<label>เปลี่ยนปีนักษัตร <select id="zr"><option value="m5">ขึ้น 1 ค่ำ เดือน 5 (ตำราหลัก)</option><option value="songkran">13 เมษายน (สงกรานต์)</option><option value="jan1">1 มกราคม (ปีตามปฏิทินทั่วไป/สูติบัตร)</option></select></label>
+<label>เปลี่ยนปีนักษัตร <select id="zr"><option value="jan1" selected>1 มกราคม ตามวันเดือนปีเกิด (ค่าเริ่มต้น)</option><option value="songkran">13 เมษายน (สงกรานต์)</option><option value="m5">ขึ้น 1 ค่ำ เดือน 5</option></select></label>
 <label>ปฏิทินจันทรคติ <select id="cal"><option value="main">สุริยยาตร์ (ค่าเริ่มต้น)</option><option value="alt">สุริยยาตร์อีกสาย (ตรงปฏิทินหลวงบางปี เช่น 2548)</option><option value="tj">ปฏิทินอีกฉบับ (ต่างเฉพาะ 2510–2511)</option></select></label>
 <label>เสียชนเสีย <select id="sc"><option value="cancel">หักล้างเป็นดีเฉพาะ หินะ–มรณะ และ อริ–มรณะ (ป้ารส · 79hora)</option><option value="worse">ไม่หักล้าง อ่านเป็นซ้ำเติมทุกคู่</option></select></label>
 <label>ทักษาจร <select id="tkc"><option value="9" selected>วงรอบ 9 ปี เข้าตากลางหลังอาทิตย์ ตกตากลางใช้พฤหัส (ค่าเริ่มต้น)</option><option value="8">วงรอบ 8 ปี ไม่นับตากลาง</option></select></label>
@@ -306,11 +306,12 @@ footer{border-top:3px solid var(--gold);background:var(--red);color:#f3d9cc;font
 
 </main>
 <footer class="band"><div class="wrap">
-<p style="margin:0">สูตรฐาน 1–9 ทดสอบกับดวงตัวอย่างและตรวจครบ 343 ดวง: <b id="tst">กำลังตรวจ</b>. ปฏิทินจันทรคติตามเกณฑ์สุริยยาตร์ (ค.ศ. 1900–2100) เปลี่ยนวันตามเวลาดวงอาทิตย์ขึ้นจริงที่กรุงเทพฯ ปีนักษัตรเปลี่ยนที่ขึ้น 1 ค่ำ เดือน 5 ถ้าวันเกิดตกในช่วงที่ปฏิทินแต่ละฉบับต่างกัน จะแสดงผลทางเลือกให้. คำพยากรณ์เป็นแนวทางเพื่อการศึกษาและประกอบการตัดสินใจ ไม่ใช่คำตัดสินชะตา</p>
+<p style="margin:0">สูตรฐาน 1–9 ทดสอบกับดวงตัวอย่างและตรวจครบ 343 ดวง: <b id="tst">กำลังตรวจ</b>. ปฏิทินจันทรคติตามเกณฑ์สุริยยาตร์ (ค.ศ. 1900–2100) เปลี่ยนวันตามเวลาดวงอาทิตย์ขึ้นจริงที่กรุงเทพฯ ปีนักษัตรนับตามปีของวันเดือนปีเกิด (เปลี่ยนวันที่ 1 มกราคม) ถ้าวันเกิดตกในช่วงที่ปฏิทินแต่ละฉบับต่างกัน จะแสดงผลทางเลือกให้. คำพยากรณ์เป็นแนวทางเพื่อการศึกษาและประกอบการตัดสินใจ ไม่ใช่คำตัดสินชะตา</p>
 </div></footer>
 
 <script>
 /* ย้ายค่าทักษาจรของข้อมูลเก่าจากค่าเริ่มต้นเดิม (วงรอบ 8 ปี) เป็นค่าเริ่มต้นใหม่ (วงรอบ 9 ปี) ครั้งเดียว */
+try{if(!localStorage.getItem('l79zj')){const f=o=>{if(o&&(o.rule==='m5'||!o.rule))o.rule='jan1'};const b=JSON.parse(localStorage.getItem('l79book')||'[]');if(Array.isArray(b)){b.forEach(e=>f(e&&e.inp));localStorage.setItem('l79book',JSON.stringify(b))}const l=JSON.parse(localStorage.getItem('l79')||'null');if(l){f(l);localStorage.setItem('l79',JSON.stringify(l))}localStorage.setItem('l79zj','1')}}catch(e){}
 try{if(!localStorage.getItem('l79tk9')){const f=o=>{if(o&&o.tkc==='8')o.tkc='9'};const b=JSON.parse(localStorage.getItem('l79book')||'[]');if(Array.isArray(b)){b.forEach(e=>f(e&&e.inp));localStorage.setItem('l79book',JSON.stringify(b))}const l=JSON.parse(localStorage.getItem('l79')||'null');if(l){f(l);localStorage.setItem('l79',JSON.stringify(l))}localStorage.setItem('l79tk9','1')}}catch(e){}
 
 /* ===== ENGINE: ปฏิทินจันทรคติ + ผังเลข 7 ตัว 9 ฐาน (deterministic, no DOM) ===== */
@@ -601,12 +602,12 @@ const ce2be=(y,m)=>($('ob').checked&&(y<1940||(y===1940&&m<=3))&&m<=3)?y+542:y+5
 const timeOf=(tv,per,nt,main)=>!nt&&/^\d\d:\d\d$/.test(tv)?{timeKnown:true,hh:+tv.slice(0,2),mi:+tv.slice(3),per}:{timeKnown:false,hh:12,mi:0,per:(main&&!nt)?'day':per};
 const opts=()=>({tkc:$('tkc').value,dayCut:$('dc').value,rule:$('zr').value,wedNight:$('wn').checked,cal:$('cal').value,ob:$('ob').checked});
 /* ค่าตั้งขั้นสูงผูกกับลูกดวงแต่ละคน: เปลี่ยนคน = คืนค่ามาตรฐาน, เปิดจากสมุด/ลิงก์ = ใช้ค่าของคนนั้น */
-const ADVK=[['dc','dayCut','sunrise'],['zr','rule','m5'],['cal','cal','main'],['tkc','tkc','9'],['sc','mode','cancel']];
+const ADVK=[['dc','dayCut','sunrise'],['zr','rule','jan1'],['cal','cal','main'],['tkc','tkc','9'],['sc','mode','cancel']];
 const advStd=i=>ADVK.every(([,k,dv])=>(i[k]||dv)===dv)&&i.wedNight!==false&&i.ob!==false;
 const advSet=i=>{for(const [id,k,dv] of ADVK)$(id).value=i[k]||dv;$('wn').checked=i.wedNight!==false;$('ob').checked=i.ob!==false};
 const advOf=i=>{const o={wedNight:i.wedNight!==false,ob:i.ob!==false};for(const [,k,dv] of ADVK)o[k]=i[k]||dv;return o};
 const idOf=i=>`${i.y}-${i.m}-${i.d}|${(i.nm||'').trim()}`;
-const OTK={dayCut:{six:'d6'},rule:{songkran:'zs',jan1:'zj'},cal:{alt:'ca',tj:'ct'},tkc:{'8':'t8'},mode:{worse:'mw'}};
+const OTK={dayCut:{six:'d6'},rule:{songkran:'zs',m5:'z5'},cal:{alt:'ca',tj:'ct'},tkc:{'8':'t8'},mode:{worse:'mw'}};
 const advEnc=i=>{const t=[];for(const k in OTK){const v=OTK[k][i[k]];if(v)t.push(v)}if(i.wedNight===false)t.push('wn0');if(i.ob===false)t.push('ob0');return t.join('.')};
 const advDec=s=>{const o={},t=String(s||'').split('.');for(const k in OTK)for(const v in OTK[k])if(t.includes(OTK[k][v]))o[k]=v;if(t.includes('wn0'))o.wedNight=false;if(t.includes('ob0'))o.ob=false;return o};
 let advMine=false,advPrev=null;
@@ -662,10 +663,8 @@ function render(){
  let tAlt='';if(!inp.timeKnown){const PN={day:'กลางวัน',dawn:'เช้ามืดก่อนดวงอาทิตย์ขึ้น',eve:'หัวค่ำถึงดึก'};
   const vs=['day','dawn','eve'].filter(x=>x!==inp.per).map(per=>{const n=natal(Object.assign({},inp,{per}));return{per,n}}).filter(o=>o.n&&(o.n.seed.join()!==N.seed.join()||o.n.tk!==N.tk));
   if(vs.length)tAlt=`<div class="altn" style="flex-basis:100%"><b>ไม่ทราบเวลาเกิด: ผูกดวงแบบ "${PN[inp.per]}"</b> ถ้าจริง ๆ เกิดช่วงอื่น ผลจะเปลี่ยนดังนี้${vs.map(o=>`<br>• ${PN[o.per]}: วัน${PL[o.n.wd].n}${o.n.tk===8?' (พุธกลางคืน ทักษาใช้ราหู)':o.n.wd===4?' (พุธกลางวัน)':''} ค่าตั้ง ${o.n.seed.join('·')} <button class="copy" type="button" data-per="${o.per}">ใช้ช่วงนี้</button>`).join('')}<br><span class="mut">ถ้าลูกดวงไม่รู้เลย ให้ใช้แบบกลางวันที่ตั้งไว้ เพราะช่วงก่อนดวงอาทิตย์ขึ้นกินเวลาราว 1 ใน 4 ของวัน แบบกลางวันจึงมีโอกาสถูกราว 3 ใน 4 และเป็นแบบที่นิยมใช้ ถ้ารู้คร่าว ๆ ว่าเกิดเช้ามืดหรือกลางคืน ให้เลือกช่วงนั้นแทน</span></div>`}
- const zc=(((inp.y-4)%12)+12)%12+1;let zNote='';
- if(zc!==L.zodiac&&inp.rule==='m5')zNote=`<div class="altn" style="flex-basis:100%"><b>ทำไมปีนักษัตรไม่ตรงกับที่คุ้นเคย</b><br>ตามปฏิทินทั่วไปและสูติบัตร คุณเกิดปี<b>${ZN[zc-1]}</b> แต่วิชาเลข 7 ตัวเปลี่ยนปีนักษัตรที่วันขึ้น 1 ค่ำ เดือน 5 (ราวเดือนมีนาคม–เมษายน) วันเกิดของคุณยังไม่ถึงวันนั้น ทางโหราศาสตร์จึงยังนับเป็นปี<b>${ZN[L.zodiac-1]}</b> ซึ่งตรงกับตำรา<br><button class="copy" type="button" data-zr="jan1">ผูกดวงด้วยปี${ZN[zc-1]}แทน (ไม่แนะนำ)</button></div>`;
- else if(inp.rule==='jan1'){const Lm=lunarCal(N.J,'m5',inp.cal);if(Lm&&Lm.zodiac!==L.zodiac)zNote=`<div class="altn" style="flex-basis:100%">ตอนนี้ผูกดวงด้วยปี${ZN[L.zodiac-1]}ตามปฏิทินทั่วไป ตำราหลักนับเป็นปี${ZN[Lm.zodiac-1]} <button class="copy" type="button" data-zr="m5">กลับไปใช้ตามตำรา</button></div>`}
- const NS=[];if(inp.dayCut!=='sunrise')NS.push('เปลี่ยนวันที่ 06:00 น.');if(inp.rule!=='m5')NS.push(inp.rule==='jan1'?'ปีนักษัตรแบบ 1 ม.ค.':'ปีนักษัตรแบบสงกรานต์');if(inp.cal!=='main')NS.push('ปฏิทิน'+(inp.cal==='tj'?'อีกฉบับ':'สุริยยาตร์อีกสาย'));if(inp.tkc==='8')NS.push('ทักษาจรวงรอบ 8 ปี');if(inp.mode==='worse')NS.push('ไม่ใช้กฎเสียชนเสีย');if(!inp.wedNight)NS.push('พุธกลางคืนไม่ใช้ราหู');if(inp.ob===false)NS.push('ปี พ.ศ. ก่อน 2484 ไม่นับแบบเดิม');
+ let zNote='';
+ const NS=[];if(inp.dayCut!=='sunrise')NS.push('เปลี่ยนวันที่ 06:00 น.');if(inp.rule!=='jan1')NS.push(inp.rule==='m5'?'ปีนักษัตรแบบเดือน 5':'ปีนักษัตรแบบสงกรานต์');if(inp.cal!=='main')NS.push('ปฏิทิน'+(inp.cal==='tj'?'อีกฉบับ':'สุริยยาตร์อีกสาย'));if(inp.tkc==='8')NS.push('ทักษาจรวงรอบ 8 ปี');if(inp.mode==='worse')NS.push('ไม่ใช้กฎเสียชนเสีย');if(!inp.wedNight)NS.push('พุธกลางคืนไม่ใช้ราหู');if(inp.ob===false)NS.push('ปี พ.ศ. ก่อน 2484 ไม่นับแบบเดิม');
  const rsNote=advPrev&&advStd(inp)?`<div class="altn" style="flex-basis:100%"><b>เปลี่ยนลูกดวงแล้ว คืนค่าตั้งขั้นสูงเป็นมาตรฐานให้</b> ค่าที่ตั้งไว้กับลูกดวงคนก่อนจึงไม่ติดมาถึงคนนี้ <button class="copy" type="button" id="undoadv">ใช้ค่าตั้งเดิมกับคนนี้ด้วย</button></div>`:'';
  const nsNote=NS.length?`<div class="altn" style="flex-basis:100%"><b>กำลังใช้ค่าที่ต่างจากมาตรฐาน:</b> ${NS.join(' · ')} <button class="copy" type="button" id="rst">คืนค่ามาตรฐาน</button></div>`:'';
  const fut=N.J>jdn(new Date().getFullYear(),new Date().getMonth()+1,new Date().getDate())?'<div class="altn" style="flex-basis:100%">วันเกิดนี้ยังมาไม่ถึง จึงผูกเป็นดวงล่วงหน้าให้ (ใช้ดูฤกษ์คลอดได้) ส่วนอายุจรและดวงจรจะเริ่มนับเมื่อถึงวันเกิด</div>':'';
@@ -1242,7 +1241,7 @@ const QP=new URLSearchParams(location.search),pd=s=>{const m=/^(\d{4})-(\d{2})-(
 const ptime=t=>/^\d\d:\d\d$/.test(t||'')?{timeKnown:true,hh:+t.slice(0,2),mi:+t.slice(3)}:{timeKnown:false};
 const okP=x=>['dawn','eve'].includes(x)?x:'day';
 const u1=pd(QP.get('b'));if(u1)saved=Object.assign({mode:'cancel'},u1,ptime(QP.get('t')),{per:okP(QP.get('p')),pv:Math.min(76,Math.max(0,+QP.get('v')||0)),nm:QP.get('n')||''},advDec(QP.get('o')));
-sample=!saved;const st=saved||{nm:'',y:1972,m:3,d:17,timeKnown:false,per:'day',dayCut:'sunrise',rule:'m5',wedNight:true,cal:'main',mode:'cancel'};
+sample=!saved;const st=saved||{nm:'',y:1972,m:3,d:17,timeKnown:false,per:'day',dayCut:'sunrise',rule:'jan1',wedNight:true,cal:'main',mode:'cancel'};
 advSet(st);
 $('nm').value=st.nm||'';$('dd').value=st.d;$('mm').value=st.m;$('yy').value=ce2be(st.y,st.m);$('pd').value=st.per||'day';$('pv').value=st.pv||0;$('nt').checked=!st.timeKnown&&!!st.per&&st.per!=='day';syncNT();
 if(st.timeKnown)$('tt').value=String(st.hh).padStart(2,'0')+':'+String(st.mi||0).padStart(2,'0');
